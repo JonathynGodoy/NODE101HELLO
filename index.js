@@ -1,9 +1,15 @@
-// write your code here
-var http = require("http");
+const http = require('http');
 
-http.createServer (function (request, response) {
-    response.writeHead(200, {"content-type":"text/plain"});
-    response.end("Hello World");
-})
-.listen(8080, "127.0.0.1");
-console.log("Server running at http://127.0.0.1:8080/");
+const server = http.createServer((req, res) => {
+  console.log(`Request received for path: ${req.url}`);
+  
+  res.writeHead(200, { 'Content-Type': 'text/html' });
+  res.end('<html><head><title>Hello World</title></head><body>Hello World</body></html>');
+});
+
+const PORT = 8080;
+const HOST = 'localhost';
+
+server.listen(PORT, HOST, () => {
+  console.log(`Server is listening on http://${HOST}:${PORT}/`);
+});
